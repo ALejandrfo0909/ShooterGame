@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BattleZone Shooter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Pantalla de inicio -->
+  <div id="start-screen">
+    <h1>🎯 BattleZone Shooter</h1>
+    <input type="text" id="playerName" placeholder="Tu nombre..." />
+    <button onclick="enterGame()">Entrar</button>
+  </div>
+
+  <!-- Menú principal -->
+  <div id="main-menu" class="hidden">
+    <h2>¡Bienvenido, <span id="playerDisplayName"></span>!</h2>
+    <button onclick="startGame('normal')">Modo Normal</button>
+    <button onclick="startGame('supervivencia')">Modo Supervivencia</button>
+    <button onclick="startGame('jefes')">Modo Jefes</button>
+  </div>
+
+  <!-- Juego -->
+  <div id="game-container" class="hidden">
+    <!-- Panel superior de estado -->
+    <div id="hud">
+      <span id="hud-name">👤: </span>
+      <span id="hud-weapon">🔫: Pistola</span>
+      <span id="hud-score">🏆: 0</span>
+      <span id="hud-health">❤️: 100</span>
+    </div>
+
+    <!-- Canvas del juego -->
+    <canvas id="gameCanvas" width="360" height="600"></canvas>
+
+    <!-- Controles táctiles -->
+    <div id="controls">
+      <div class="arrows">
+        <button onclick="movePlayer('left')">⬅️</button>
+        <button onclick="movePlayer('right')">➡️</button>
+        <button onclick="movePlayer('up')">🔼</button>
+        <button onclick="movePlayer('down')">🔽</button>
+      </div>
+      <div class="actions">
+        <button onclick="shoot()">🔫 Disparar</button>
+        <button onclick="changeWeapon()">🛠 Cambiar arma</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
